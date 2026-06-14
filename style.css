@@ -1,0 +1,153 @@
+/* ============================================================
+   Snoopy Surprise • cute birthday card
+   ============================================================ */
+:root {
+  --cream: #fdf7ec;
+  --cream-2: #fbf0dd;
+  --pink: #f3b9ad;
+  --pink-deep: #e98e7e;
+  --ink: #5f4d44;
+  --ink-soft: #8a7468;
+  --hand: "Caveat", cursive;
+  --print: "Patrick Hand", "Caveat", cursive;
+  --sans: "Poppins", system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: var(--print);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 30%, #fffdf8, transparent 60%),
+    var(--cream);
+  min-height: 100vh;
+  display: grid; place-items: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* ---------- scattered stars ---------- */
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.stars span {
+  position: absolute;
+  font-size: 20px;
+  animation: twinkle 2.6s ease-in-out infinite;
+  user-select: none;
+}
+@keyframes twinkle { 0%,100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* ---------- stage / screens ---------- */
+.stage { position: relative; z-index: 5; width: min(440px, 94vw); height: min(640px, 86vh); }
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; text-align: center;
+  opacity: 0; visibility: hidden;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity .5s ease, transform .55s cubic-bezier(.3,1,.4,1), visibility .5s;
+}
+.screen.active { opacity: 1; visibility: visible; transform: none; }
+.screen.active .card { animation: cardPop .6s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes cardPop {
+  0% { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+  70% { transform: scale(1.06) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ---------- text ---------- */
+.hand { font-family: var(--print); color: var(--ink); line-height: 1.3; }
+.hand.big { font-size: clamp(1.7rem, 6.5vw, 2.4rem); }
+.hand { font-size: clamp(1.3rem, 5vw, 1.7rem); }
+.type::after { content: "▌"; color: var(--pink-deep); animation: blink .7s step-end infinite; margin-left: 1px; }
+.type.done::after { content: ""; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- buttons (underline link style) ---------- */
+.btn-row { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
+.link-btn {
+  font-family: var(--print); font-size: 1.15rem; color: var(--ink);
+  background: #fff; border: 1.5px solid #d9c9bd; border-radius: 8px;
+  padding: 7px 18px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+  box-shadow: 0 4px 10px -6px rgba(95,77,68,0.5);
+  transition: transform .15s, background .2s;
+}
+.link-btn:hover { background: var(--cream-2); transform: translateY(-2px) rotate(-2deg) scale(1.05); }
+.link-btn:active { transform: scale(.9); }
+
+/* ---------- pink card ---------- */
+.card {
+  position: relative;
+  background: var(--pink);
+  border-radius: 22px;
+  padding: 46px 30px 30px;
+  width: min(340px, 86vw);
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  box-shadow: 0 18px 40px -18px rgba(233,142,126,0.7);
+}
+.card .hand { color: #5a3b34; }
+
+/* ---------- cake button ---------- */
+.cake-btn {
+  font-size: 3.8rem; background: none; border: none; cursor: pointer;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+  animation: cakeBoing 1.1s ease-in-out infinite;
+}
+@keyframes cakeBoing {
+  0%,100% { transform: rotate(-7deg) scale(1); }
+  30% { transform: rotate(7deg) scale(1.12,0.9); }
+  60% { transform: rotate(-4deg) scale(0.94,1.1); }
+}
+.cake-btn:hover { animation-duration: .5s; }
+.cake-btn:active { transform: scale(1.35) rotate(0); }
+
+/* ---------- snoopy (gerak lucu) ---------- */
+.snoopy { width: 150px; height: auto; display: block; transform-origin: 50% 90%; animation: snoopyHop 1.8s ease-in-out infinite; }
+@keyframes snoopyHop {
+  0%   { transform: translateY(0) rotate(-3deg) scale(1,1); }
+  15%  { transform: translateY(0) rotate(-3deg) scale(1.08,0.92); }
+  40%  { transform: translateY(-22px) rotate(3deg) scale(0.94,1.08); }
+  60%  { transform: translateY(0) rotate(-2deg) scale(1.06,0.94); }
+  78%  { transform: translateY(-8px) rotate(2deg) scale(1,1); }
+  100% { transform: translateY(0) rotate(-3deg) scale(1,1); }
+}
+.snoopy:active { animation: snoopySpin .7s ease; }
+@keyframes snoopySpin { 0% { transform: rotate(0) scale(1); } 50% { transform: translateY(-24px) rotate(180deg) scale(1.1); } 100% { transform: rotate(360deg) scale(1); } }
+.snoopy-slot { display: grid; place-items: center; cursor: pointer; }
+.snoopy-slot.peek { position: absolute; top: -58px; left: 50%; transform: translateX(-50%); }
+.snoopy-slot.peek .snoopy { width: 100px; animation: peekWiggle 2.2s ease-in-out infinite; }
+@keyframes peekWiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.snoopy-slot.plush .snoopy { width: 130px; animation: plushPop 2.4s ease-in-out infinite; }
+@keyframes plushPop { 0%,100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.1) rotate(2deg); } }
+.snoopy-slot.mini-left { position: absolute; bottom: -18px; left: -14px; }
+.snoopy-slot.mini-left .snoopy { width: 80px; }
+
+/* ---------- letter ---------- */
+.letter-card { padding: 30px 26px; }
+.letter-card .hand { font-size: 1.4rem; color: #5a3b34; }
+.photo-dot {
+  width: 100px; height: 100px; border-radius: 50%;
+  background-size: cover; background-position: center;
+  border: 4px solid #fff; box-shadow: 0 8px 18px -6px rgba(0,0,0,0.45);
+  position: absolute;
+  animation: photoWobble 4s ease-in-out infinite;
+}
+.photo-dot.p1 { top: -36px; right: 10px; }
+.photo-dot.p2 { bottom: 10px; right: -30px; animation-delay: .8s; }
+@keyframes photoWobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.05); } }
+.bouquet { position: absolute; top: -16px; left: -10px; font-size: 1.8rem; }
+
+/* ---------- music ---------- */
+.music-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 20;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 2px solid var(--pink-deep); background: #fff; color: var(--pink-deep);
+  font-size: 1.1rem; cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 8px 18px -10px rgba(233,142,126,0.6);
+}
+.music-toggle.playing { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .2s !important; }
+}

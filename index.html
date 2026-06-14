@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>a little surprise ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <button class="music-toggle" id="musicToggle" aria-label="putar / hentikan musik">♪</button>
+  <audio id="bgm" loop preload="auto"><source src="lagu3.mp3" type="audio/mpeg" /></audio>
+
+  <main class="stage" id="stage">
+
+    <!-- 1. SURPRISE -->
+    <section class="screen active" data-screen="intro">
+      <div class="snoopy-slot" data-snoopy="cake"></div>
+      <h2 class="hand big type" data-text="Tebak-tebakan yu dapuy"></h2>
+      <div class="btn-row">
+        <button class="link-btn" data-go="cake">ayop</button>
+        <button class="link-btn" id="noBtn">ngak</button>
+      </div>
+    </section>
+
+    <!-- 2. TAP THE CAKE -->
+    <section class="screen" data-screen="cake">
+      <div class="card pink">
+        <div class="snoopy-slot peek" data-snoopy="peek"></div>
+        <p class="hand type" data-text="coba tap-tap kuenya, nanti ada sesuatu, sikasik sikasik~"></p>
+        <button class="cake-btn" id="cakeBtn" aria-label="buka kado">🎂</button>
+      </div>
+    </section>
+
+    <!-- 3. SNOOPY TOY -->
+    <section class="screen" data-screen="toy">
+      <div class="card pink">
+        <div class="snoopy-slot peek" data-snoopy="peek"></div>
+        <p class="hand type" data-text="it's a snoopy toy!!"></p>
+        <div class="snoopy-slot plush" data-snoopy="plush"></div>
+        <button class="link-btn" data-go="bday">tap lagii</button>
+      </div>
+    </section>
+
+    <!-- 4. HAPPY BIRTHDAY -->
+    <section class="screen" data-screen="bday">
+      <h2 class="hand big type" data-text="happy 19th birthday papap <3!"></h2>
+      <div class="snoopy-slot" data-snoopy="party"></div>
+      <button class="link-btn" data-go="letter">lagi ah :3</button>
+    </section>
+
+    <!-- 5. LETTER -->
+    <section class="screen" data-screen="letter">
+      <div class="card pink letter-card">
+        <div class="snoopy-slot mini-left" data-snoopy="cake"></div>
+        <span class="photo-dot p1" style="background-image:url('foto1.jpeg')"></span>
+        <p class="hand type" id="letterText" data-text="happy birthday dapuy🤪🥳
+
+sebelum ucapin mau bilang terimakasii buanyaaak dulu karena hari ini kamu udah sempetin spent time sama aku, mulai dari makan smpe foto studio, pokonya happy sekali deh~
+
+camat mamam kue papapp, semoga papap selalu dikelilingi sama hal hal baik di hidup papap karena papap juga orang baikk (banget) semoga selalu dipermudah juga urusan kamu, dan jangan lupa buat banggain orang tua kamu yap! DAN SEMOGAA GA NINGGALIN NINGGALIN TERUS YA ALLAH WKWK
+ih iya asssik semangat juga ya buat coolyeah nyap 😱💘 SEMOGA PAPAP JADI ANAK PINTER BERPRESTASI DI KULIAHANNYA DAN SEMOGA WAKTUNYA DIPAKE BUAT YANG BERMANFAAT (bagi agama nusa dan bangsa) 💞
+
+oiya meskipun kadang kamu ngeselin dan suka bingung gatau mau apa, tapi aku tetep liat kamu sebagai orang yang emang lagi berproses kok, jadi yap sama sama berproses aja~
+
+maaf juga ya aku baru ngucapin kaya gini hihii (nanti ah kalau ketemu lagi ada surprise) pasti aku paling telat ya ucapinnya :( 
+im so sorry huhu
+tapi semoga kamu suka yapp 💗"></p>
+        <span class="photo-dot p2" style="background-image:url('foto2.jpeg')"></span>
+        <span class="bouquet">💐</span>
+      </div>
+      <button class="link-btn" data-go="intro">↺ ulang</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
